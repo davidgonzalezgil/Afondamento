@@ -225,7 +225,6 @@ public class Basicas {
             for (int j = 0; j < n; j++) {
                 obtenerCofactor(matriz, temp, i, j, n);
                 signo = ((i + j) % 2 == 0) ? 1 : -1;
-                // CORREGIDO: determinant en lugar de determinante
                 adjunta[j][i] = signo * determinant(temp);
             }
         }
@@ -251,7 +250,6 @@ public class Basicas {
 
     // Matriz inversa
     public static double[][] inversa(int[][] m) {
-        // CORREGIDO: determinant en lugar de determinante
         int det = determinant(m);
 
         if (det == 0) {
@@ -271,20 +269,19 @@ public class Basicas {
         return inv;
     }
 
-    // matriz indetidad
+    // Matriz identidad
     public static int[][] generarMatrizIdentidad(int n) {
         if (n <= 0) {
             throw new IllegalArgumentException("El tamaño de la matriz debe ser mayor que 0.");
         }
         int[][] matriz = new int[n][n];
-        // Solo hace falta recorrer la diagonal principal
         for (int i = 0; i < n; i++) {
             matriz[i][i] = 1;
         }
         return matriz;
     }
 
-    // matriz identidad con doubles
+    // Matriz identidad con doubles
     public static double[][] generarMatrizIdentidadDouble(int n) {
         if (n <= 0) {
             throw new IllegalArgumentException("El tamaño de la matriz debe ser mayor que 0.");
@@ -297,7 +294,7 @@ public class Basicas {
     }
 
     // Método que resuelve el sistema Ax = b usando la matriz inversa
-    public static double[] solveLinearSystem(int[][] A, int[] b) {
+    public static double[] solveLinearSystem(int[][] A, double[] b) {
         int rows = A.length;
         int cols = A[0].length;
         if (rows != cols) {
@@ -307,6 +304,9 @@ public class Basicas {
             throw new IllegalArgumentException("El vector b debe tener el mismo número de filas que la matriz A.");
         }
         double[][] A_inv = inversa(A);
+        if (A_inv == null) {
+            throw new ArithmeticException("El sistema no tiene solución única (determinante = 0).");
+        }
         double[] x = new double[rows];
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
@@ -314,5 +314,22 @@ public class Basicas {
             }
         }
         return x;
+    }
+
+    // Imprime un vector columna de doubles
+    public static void printColumnVector(double[] vector) {
+        for (double v : vector) {
+            System.out.println(v);
+        }
+    }
+
+    // Función que pide un vector columna de doubles al usuario y lo devuelve
+    public static double[] fillColumnVectorFromKeyboard(int rows, Scanner sc) {
+        double[] vector = new double[rows];
+        for (int i = 0; i < rows; i++) {
+            System.out.print("Ingrese el elemento [" + i + "]: ");
+            vector[i] = Double.parseDouble(sc.nextLine());
+        }
+        return vector;
     }
 }
