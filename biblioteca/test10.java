@@ -20,6 +20,5 @@ public class Test10 {
         double[] incognitas = solveLinearSystem(coeficientes, constantes);
         printColumnVector(incognitas);
 
-        sc.close();
     }
 }
